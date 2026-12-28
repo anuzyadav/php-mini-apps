@@ -60,7 +60,7 @@ final class SiteTest extends TestCase
     {
         $site = new Site(Studio::default());
         $requests = [
-            ['/maze.svg', ['width' => '100000']], ['/maze.svg', ['width' => '1e1']], ['/blink.svg', ['iris' => 'plaid']],
+            ['/maze.svg', ['width' => '100000']], ['/maze.svg', ['width' => '1e1']], ['/gurans.svg', ['colour' => 'plaid']],
             ['/life.svg', ['name' => 'नेपाल']], ['/qr.svg', ['text' => ['an', 'array']]], ['/qr.svg', ['text' => "\xFF"]],
         ];
         foreach ($requests as [$path, $query]) {
