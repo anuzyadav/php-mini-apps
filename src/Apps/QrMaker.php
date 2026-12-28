@@ -32,7 +32,7 @@ final class QrMaker implements MiniApp
     public function options(): array
     {
         return [
-            Option::text('text', 'Text or link', 'https://github.com/dark-cipher-26jan', 200),
+            Option::text('text', 'Text or link', 'https://github.com/anuzyadav', 200),
             Option::choice('level', 'Damage it can survive', array_column(ErrorCorrection::cases(), 'value')),
         ];
     }
