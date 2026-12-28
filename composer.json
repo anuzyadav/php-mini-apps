@@ -1,0 +1,19 @@
+{
+    "name": "dark-cipher-26jan/php-mini-apps",
+    "description": "Six small apps in plain PHP 8.3 that draw animated SVG. No runtime dependencies.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [{ "name": "Anuz Yadav", "homepage": "https://github.com/dark-cipher-26jan" }],
+    "require": { "php": ">=8.3", "ext-mbstring": "*" },
+    "require-dev": { "phpunit/phpunit": "^11.5", "phpstan/phpstan": "^2.1" },
+    "autoload": { "psr-4": { "Anuz\\MiniApps\\": "src/" } },
+    "autoload-dev": { "psr-4": { "Anuz\\MiniApps\\Tests\\": "tests/" } },
+    "scripts": {
+        "start": "@php -S localhost:8000 -t public public/index.php",
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "build": "@php bin/mini build",
+        "check": ["@analyse", "@test"]
+    },
+    "config": { "sort-packages": true, "process-timeout": 0 }
+}
