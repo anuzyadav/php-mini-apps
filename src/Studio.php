@@ -22,7 +22,6 @@ final readonly class Studio
     public static function default(): self
     {
         return new self(
-            new Apps\Blink(),
             new Apps\Gurans(),
             new Apps\Life(),
             new Apps\MazeRunner(),

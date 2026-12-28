@@ -15,7 +15,7 @@ final readonly class Site
     public function handle(string $path, array $query): Response
     {
         if ($path === '/') {
-            return Response::html($this->page('Six small PHP apps', $this->gallery()));
+            return Response::html($this->page('Five small PHP apps', $this->gallery()));
         }
         if (preg_match('~^/([a-z]+)(\.svg)?$~', $path, $match) !== 1 || ($app = $this->studio->find($match[1])) === null) {
             return Response::html($this->page('Page not found', '<h1>Page not found</h1><p><a href="/">See all the apps</a></p>'), 404);
@@ -37,7 +37,7 @@ final readonly class Site
 
     private function gallery(): string
     {
-        $html = '<h1>Six small PHP apps</h1><p class="lead">Each picture is drawn by PHP when you ask for it. Pick one and change its settings.</p><ul class="gallery">';
+        $html = '<h1>Five small PHP apps</h1><p class="lead">Each picture is drawn by PHP when you ask for it. Pick one and change its settings.</p><ul class="gallery">';
         foreach ($this->studio->apps as $slug => $app) {
             $html .= "<li class=\"{$slug}\"><a href=\"/{$slug}\"><img src=\"/{$slug}.svg\" alt=\"\"><strong>" . self::e($app->title()) . '</strong></a><p>' . self::e($app->summary()) . '</p></li>';
         }
