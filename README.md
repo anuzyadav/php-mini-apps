@@ -1,10 +1,6 @@
-# Six small PHP apps
+# Five small PHP apps
 
 Plain PHP 8.3 that draws animated pictures. There is no framework, no JavaScript, no image library and no runtime dependency. Every picture on this page was written by the code in this repository.
-
-![A girl's eyes that look around, blink and then wink](docs/blink.svg)
-
-**Blink.** Each upper eyelid is a Bézier curve that morphs into the lower one. The lashes are planted along that curve, so they stay attached as the eye closes.
 
 ![A red rhododendron blooming in front of hills](docs/gurans.svg)
 
@@ -18,7 +14,7 @@ Plain PHP 8.3 that draws animated pictures. There is no framework, no JavaScript
 
 **Maze Runner.** Carved by a random depth-first walk, then solved by breadth-first search. The colour shows distance from the start.
 
-<img src="docs/qr.svg" width="260" alt="A QR code that links to github.com/dark-cipher-26jan">
+<img src="docs/qr.svg" width="260" alt="A QR code that links to github.com/anuzyadav">
 
 **QR Maker.** A QR encoder from scratch: data packing, Reed-Solomon error correction, masking and penalty scoring. Scan it.
 
@@ -31,7 +27,7 @@ Plain PHP 8.3 that draws animated pictures. There is no framework, no JavaScript
 You need PHP 8.3 or newer with the mbstring extension.
 
 ```sh
-git clone https://github.com/dark-cipher-26jan/php-mini-apps.git
+git clone https://github.com/anuzyadav/php-mini-apps.git
 cd php-mini-apps
 php -S localhost:8000 -t public public/index.php
 ```
@@ -39,7 +35,7 @@ php -S localhost:8000 -t public public/index.php
 Open <http://localhost:8000> to change the settings of each app. The command line works too:
 
 ```sh
-php bin/mini blink --iris=green > eyes.svg
+php bin/mini gurans --colour=pink > flower.svg
 php bin/mini life --name=NEPAL > nepal.svg
 php bin/mini help
 ```
@@ -48,7 +44,7 @@ php bin/mini help
 
 | Folder | What it holds |
 | --- | --- |
-| `src/Core` | The algorithms. They know nothing about drawing or the web, apart from the small SVG number formatter in `Curve`. |
+| `src/Core` | The algorithms. They know nothing about drawing or the web. |
 | `src/Apps` | One class per app. Each turns checked settings into a picture. |
 | `src` | Settings, validation, the SVG writer and request handling. |
 | `public`, `bin` | Thin entry points for the web and the command line. |
@@ -75,4 +71,4 @@ Write a class that implements `MiniApp`, add it to `Studio::default()`, and run 
 
 ## License
 
-[MIT](LICENSE). Made in Nepal by [Anuz Yadav](https://github.com/dark-cipher-26jan).
+[MIT](LICENSE). Made in Nepal by [Anuz Yadav](https://github.com/anuzyadav).
