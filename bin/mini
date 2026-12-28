@@ -1,0 +1,55 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Anuz\MiniApps\Apps\Authenticator;
+use Anuz\MiniApps\Input;
+use Anuz\MiniApps\InvalidInput;
+use Anuz\MiniApps\Studio;
+
+require __DIR__ . '/../autoload.php';
+
+$studio = Studio::default();
+$arguments = $_SERVER['argv'] ?? [];
+$arguments = is_array($arguments) ? array_values(array_filter($arguments, is_string(...))) : [];
+$command = $arguments[1] ?? 'help';
+
+if ($command === 'build') {
+    // The gallery in the README. The clock is fixed so that every build gives identical files.
+    foreach ($studio->apps as $slug => $app) {
+        $app = $app instanceof Authenticator ? new Authenticator(static fn (): int => 1_234_567_890) : $app;
+        $svg = (string) $app->render(Input::for($app));
+        file_put_contents(__DIR__ . "/../docs/{$slug}.svg", $svg);
+        printf("docs/%s.svg  %.0f KB\n", $slug, strlen($svg) / 1024);
+    }
+    exit(0);
+}
+
+$app = $studio->find($command);
+if ($app === null) {
+    echo "Usage: php bin/mini <app> [--option=value ...] > picture.svg\n       php bin/mini build\n";
+    foreach ($studio->apps as $slug => $item) {
+        echo "\n{$slug}: {$item->summary()}\n";
+        foreach ($item->options() as $option) {
+            echo "  --{$option->name}  {$option->label} (default: {$option->default})\n";
+        }
+    }
+    exit($command === 'help' ? 0 : 1);
+}
+
+$settings = [];
+foreach (array_slice($arguments, 2) as $argument) {
+    if (preg_match('/^--([a-z]+)=(.*)$/su', $argument, $match) !== 1) {
+        fwrite(STDERR, "Write options as --name=value. Not understood: {$argument}\n");
+        exit(1);
+    }
+    $settings[$match[1]] = $match[2];
+}
+
+try {
+    echo $app->render(Input::for($app, $settings));
+} catch (InvalidInput $error) {
+    fwrite(STDERR, $error->getMessage() . "\n");
+    exit(1);
+}
